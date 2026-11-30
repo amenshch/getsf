@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+title: "GETSF: A Multiscale Multiwavelength Method and Numerical Code for Extraction of Sources and Filaments in Astronomical Images"
+message: "If you use this software, please cite it using these metadata."
+authors:
+  - family-names: "Men'shchikov"
+    given-names: "Alexander"
+    orcid: "https://orcid.org/0000-0001-5201-5595"
+version: "v261126"
+date-released: "2026-11-26"
+license: "GPL-3.0-or-later"
+repository-code: "https://github.com/amenshch/getsf"
+url: "https://amenshch.github.io/getsf/"
