@@ -1,0 +1,1839 @@
+<!DOCTYPE HTML>
+<!--
+	Dimension by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="en">
+	<head>
+    <link rel="icon" href="images/bgme.ico" type="image/x-icon" /> 
+    <link rel="shortcut icon" href="images/bgme.ico" type="image/x-icon" />
+		<title>
+      Extract sources and filaments with getsf
+    </title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1"/>    <!-- , user-scalable=no -->
+		<link rel="stylesheet" href="assets/css/main.css"/>
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css"/></noscript>
+		<link rel="stylesheet" href="assets/css/getsf.css"/>
+	</head>
+
+	<body class="is-preload" >
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+<!--|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||-->
+
+				<!-- Header -->
+					<header id="header">
+						<div class="logo">
+							<span class="icon fa-eye"></span>
+						</div>
+						<div class="content">
+							<div class="inner">
+								<h1><span class="gold">GETSF</span></h1>
+        				<h4>A Multiscale Multiwavelength Method and Numerical Code<br/>
+                   for Extraction of Sources and Filaments in Astronomical Images<br/>
+                   using Separation of their Structural Components</h4>
+							</div>
+						</div>
+						<nav>
+							<ul>
+								<li><a class="gold bd" href="#intro"  >Intro</a></li>
+								<li><a class="gold bd" href="#method" >Method</a></li>
+								<li><a class="gold bd" href="#code"   >Code</a></li>
+								<li><a class="gold bd" href="#bench"  >Bench</a></li>
+								<li><a class="gold bd" href="#support">Support</a></li>
+<!--								<li><a class="gold bd" href="#elements">Elements</a></li>  -->
+							</ul>
+						</nav>
+					</header>
+
+				<!-- Main -->
+					<div id="main">
+
+<!--|||||||||||||||||||||  I N T R O  |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||-->
+
+							<article id="intro">
+
+								<h2 class="major gold">
+                  Introduction</h2>
+<p>
+  High-quality astronomical images delivered by modern ground-based and space observatories demand adequate, reliable software for
+  their analysis and accurate extraction of sources, filaments, and other structures, containing massive amounts of detailed
+  information about the complex physical processes in space. The multi-wavelength observations with highly variable angular
+  resolutions across wavebands require extraction tools that preserve and use the invaluable high-resolution information. Complex
+  fluctuating backgrounds and filamentary structures appear differently on various scales, calling for multi-scale approaches for
+  complete and reliable detection of sources and filaments. Availability of uncalibrated extraction tools with widely varying
+  qualities highlights the need to use standard benchmarks for choosing the most reliable and accurate method for the astrophysical
+  research.
+</p><p>
+  These pages present <span class="gs"><em>getsf</em></span>, a new method for extracting sources and filaments in 
+  astronomical images using separation of their structural components, designed to handle multi-wavelength sets of images and very 
+  complex filamentary backgrounds. The method spatially decomposes the original images and separates the structural components of 
+  sources and filaments from each other and from their backgrounds, flattening their resulting images. It spatially decomposes the 
+  flattened components, combines them over wavelengths, and detects the positions of sources and skeletons of filaments. Finally, 
+  <span class="gs"><em>getsf</em></span> measures the detected sources and filaments and creates the output catalogs 
+  and images. This almost universal and fully automated method has a single user-definable parameter, the maximum size of the 
+  structures to extract, that users have to determine from the input images on the basis of their research interests. 
+</p><p>
+  These pages describe a realistic multi-wavelength set of benchmark images for testing and comparing source and filament extraction
+  methods to enable the selection of the most reliable and accurate method. The images include a complex fluctuating background
+  cloud, a long dense filament, and many starless and protostellar cores. The benchmark enables conclusive comparisons according to
+  the extraction completeness, reliability, and goodness, as well as the detection and measurement accuracies and the overall quality. 
+  Multi-wavelength source and filament extractions with <span class="gs"><em>getsf</em></span> using three variants of 
+  the new benchmark with increasing complexity levels show that the new method is superior to older methods.
+</p><p>
+  An improved algorithm for the derivation of high-resolution surface density images from the multi-wavelength far-infrared and
+  submillimeter continuum imaging is shown to create the densities as sharp as the shortest-wavelength image of a sufficient quality,
+  with the angular resolution reaching <span class="nm">5.6</span>" when using the <em>Herschel</em> 
+  <span class="nm">70</span> &mu;m image. If the image is excessively noisy, contaminated by the PAH emission, or unusable 
+  for other reasons, the highest resolution is defined by the <span class="nm">100</span> or 
+  <span class="nm">160</span> &mu;m images 
+  (<span class="nm">6.8</span>&ndash;<span class="nm">11.3</span>"). Such high resolution is useful for 
+  detailed studies of the enormous structural diversity in space, hence, for deeper understanding of the physical processes within 
+  the sub-structured filaments and their relation to the formation of stars.
+</p>
+								<ul class="actions">
+                  <li><a
+                    download class="button icon solid fa-download b3d" 
+                    href="aa39913-20-Men'shchikov2021.pdf"><span class="gs">
+                    GETSF</span> Paper</a>
+                  </li>
+								</ul>
+
+<!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
+
+								<h3 class="major gold s10-7">
+                  Star-Forming Cloud DR21 (Cyg X)</h3>
+<p>
+  Illustration of the new algorithm for the derivation of high-resolution surface densities from multi-wavelength observations. 
+  The density was derived from 5 images (at <span class="nm">70</span>&ndash;<span class="nm">500</span> &mu;m) 
+  obtained with the <em>Herschel</em> Space Observatory (<a href="https://doi.org/10.1051/0004-6361/201014690">Motte et al. 2010</a>;
+  <a href="https://doi.org/10.1051/0004-6361/201219429">Hennemann et al. 2012</a>; Bontemps et al., in prep.).
+</p>
+								<h4>High-res surface density (<span class="nm">36.3</span>, <span class="nm">24.9</span>,
+                  <span class="nm">18.2</span>, <span class="nm">11.7</span>, 
+                  <span class="nm">5.9</span>")
+                </h4>
+
+								<span class="image main fig">
+                  <img src="illustrations/highres/cygx-hi.surface.density.animated.gif" 
+                  loading="lazy" alt="Star-Forming Cloud DR21 (Cyg X): High-res surface density (36.3, 24.9, 18.2, 11.7, 5.9&quot;)"/>
+                </span>
+
+<!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
+
+								<h3 class="major gold s10-8">
+                   Supernova Remnant RXJ1713.7-3946</h3>
+<p>
+  RXJ1713.7-3946 was observed with <em>XMM-Newton</em> (EPIC camera) in the X-ray waveband 
+  (<span class="nm">0.6</span>&ndash;<span class="nm">6</span> keV) centered at
+  <span class="nm">0.0024</span> &mu;m. The image below is a mosaic of multiple 
+  <a href="https://nxsa.esac.esa.int/nxsa-web/">observations</a>, first presented in 
+  <a href="https://doi.org/10.1051/0004-6361/201629618">Acero et al. (2017)</a>. With an average angular resolution of 
+  <span class="nm">7</span>", it reveals the southeast segment of the supernova remnant shell, possibly 
+  created by the explosion of the historical supernova SN393, whose center of explosion is located beyond the upper-right image 
+  corner. For this source and filament extraction with <span class="gs"><em>getsf</em></span>, a maximum size of
+  <span class="nm">15</span>" of the sources and <span class="nm">25</span>" of the filaments of interest 
+  was adopted.
+</p>
+								<ul class="actions">
+                  <li><a
+                    download class="button icon solid fa-download b3d" 
+                    href="illustrations/applications/rxj1713/rxj1713.00.sources.ok.cat" ><span class="gs">
+                    GETSF</span> Extraction Catalog</a>
+                  </li>
+								</ul>
+
+								<h4><em>XMM-Newton</em> (EPIC) image at <span class="nm">0.0024</span> microns</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/rxj1713/rxj1713.00.obs.png" 
+                  loading="lazy" alt="Supernova Remnant RXJ1713.7-3946: XMM-Newton (EPIC) image at 0.0024 microns"/>
+                </span>
+
+								<h4>Background of sources</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/rxj1713/rxj1713.00.obs.sbackground.png" 
+                  loading="lazy" alt="Supernova Remnant RXJ1713.7-3946: Background of sources"/>
+                </span>
+
+								<h4>Background of filaments</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/rxj1713/rxj1713.00.obs.fbackground.png" 
+                  loading="lazy" alt="Supernova Remnant RXJ1713.7-3946: Background of filaments"/>
+                </span>
+
+								<h4>Component of sources</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/rxj1713/rxj1713.00.obs.sources.png" 
+                  loading="lazy" alt="Supernova Remnant RXJ1713.7-3946: Component of sources"/>
+                </span>
+
+								<h4>Component of filaments</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/rxj1713/rxj1713.00.obs.filaments.png" 
+                  loading="lazy" alt="Supernova Remnant RXJ1713.7-3946: Component of filaments"/>
+                </span>
+
+								<h4>Extracted sources (footprints)</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/rxj1713/rxj1713.00.sources.foo.00.det.src.png" 
+                  loading="lazy" alt="Supernova Remnant RXJ1713.7-3946: Extracted sources (footprints)"/>
+                </span>
+
+								<h4>Extracted filaments (skeletons on scales <span class="nm">7</span>&ndash;<span class="nm" 
+                 >25</span>")</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/rxj1713/rxj1713.00.det.filaments+ske.global.png" 
+                  loading="lazy" alt="Supernova Remnant RXJ1713.7-3946: Extracted filaments (skeletons on scales 7–25&quot;)"/>
+                </span>
+
+								<h4>Extracted filaments (skeletons on scales ~<span class="nm">28</span>")</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/rxj1713/rxj1713.00.det.filaments+ske.0028as.s02.png" 
+                  loading="lazy" alt="Supernova Remnant RXJ1713.7-3946: Extracted filaments (skeletons on scales ~28&quot;)"/>
+                </span>
+
+<!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
+
+								<h3 class="major gold s10-8">
+                   Star-Forming Galaxy NGC6744</h3>
+<p>
+  NGC6744 was observed with <em>GALEX</em> in a far-ultraviolet (FUV) waveband 
+  (<span class="nm">1350</span>&ndash;<span class="nm">1750</span> Å) centered at 
+  <span class="nm">0.15</span> &mu;m (<a href="https://doi.org/10.1088/0067-0049/192/1/6">Lee et al. 2011</a>). The 
+  <a href="https://archive.stsci.edu/missions-and-data/galex/">image</a> below with an angular resolution of 
+  <span class="nm">4</span>" shows the spiral galaxy, considered similar to our own Galaxy. Despite noisiness of 
+  the FUV image, it displays the spiral arms with many hundreds of unresolved emission sources &ndash; the regions of ongoing 
+  star formation, heated by the embedded young massive stars. For this source and filament extraction with 
+  <span class="gs"><em>getsf</em></span>, a maximum size of <span class="nm">20</span>" of the sources 
+  and filaments of interest was adopted.
+</p>
+								<ul class="actions">
+                  <li><a
+                    download class="button icon solid fa-download b3d" 
+                    href="illustrations/applications/ngc6744/ngc6744.1550.sources.ok.cat"><span class="gs">
+                    GETSF</span> Extraction Catalog</a>
+                  </li>
+								</ul>
+
+								<h4><em>GALEX</em> (FUV) image at <span class="nm">0.15</span> microns</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/ngc6744/ngc6744.1550.obs.png" 
+                  loading="lazy" alt="Star-Forming Galaxy NGC6744: GALEX (FUV) image at 0.15 microns"/>
+                </span>
+
+								<h4>Background of sources</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/ngc6744/ngc6744.1550.obs.sbackground.png" 
+                  loading="lazy" alt="Star-Forming Galaxy NGC6744: Background of sources"/>
+                </span>
+
+								<h4>Background of filaments</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/ngc6744/ngc6744.1550.obs.fbackground.png" 
+                  loading="lazy" alt="Star-Forming Galaxy NGC6744: Background of filaments"/>
+                </span>
+
+								<h4>Component of sources</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/ngc6744/ngc6744.1550.obs.sources.png" 
+                  loading="lazy" alt="Star-Forming Galaxy NGC6744: Component of sources"/>
+                </span>
+
+								<h4>Component of filaments</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/ngc6744/ngc6744.1550.obs.filaments.png" 
+                  loading="lazy" alt="Star-Forming Galaxy NGC6744: Component of filaments"/>
+                </span>
+
+								<h4>Extracted sources (footprints)</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/ngc6744/ngc6744.1550.sources.foo.1550.det.src.png" 
+                  loading="lazy" alt="Star-Forming Galaxy NGC6744: Extracted sources (footprints)"/>
+                </span>
+
+								<h4>Extracted filaments (skeletons on scales <span class="nm">4</span>&ndash;<span class="nm" 
+                 >20</span>")</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/ngc6744/ngc6744.1550.det.filaments+ske.global.png" 
+                  loading="lazy" alt="Star-Forming Galaxy NGC6744: Extracted filaments (skeletons on scales 4–20&quot;)"/>
+                </span>
+
+								<h4>Extracted filaments (skeletons on scales ~<span class="nm">20</span>")</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/ngc6744/ngc6744.1550.det.filaments+ske.0023as.s02.png" 
+                  loading="lazy" alt="Star-Forming Galaxy NGC6744: Extracted filaments (skeletons on scales ~20&quot;)"/>
+                </span>
+
+<!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
+
+								<h3 class="major gold s10-8">
+                   Supernova Remnant NGC6960</h3>
+<p>
+  NGC6960 was observed with <em>Hubble</em> in five UVIS wavebands 
+  (<span class="nm">0.5</span>&ndash;<span class="nm">0.8</span> nm) centered at 
+  <span class="nm">0.6</span> &mu;m, within the frame of the <em>Hubble</em> Heritage project (PI: Z. Levay; 
+  <a href="https://archive.stsci.edu/prepds/heritage/veil/">Mack et al. 2015</a>). The small 
+  <a href="https://archive.stsci.edu/prepds/heritage/veil/">image</a> below with an angular resolution of 
+  <span class="nm">0.2</span>" represents a small fragment of the Veil Nebula, which is a segment of the Cygnus Loop, the
+  large expanding shell of a supernova remnant (Fesen et al. 2018). For this source and filament extraction with 
+  <span class="gs"><em>getsf</em></span>, a maximum size of <span class="nm">0.5</span>" of the 
+  sources and <span class="nm">2</span>" of the filaments of interest was adopted.
+</p>
+								<ul class="actions">
+                  <li><a
+                    download class="button icon solid fa-download b3d" 
+                    href="illustrations/applications/ngc6960/veil_nebula.600.sources.ok.cat"><span class="gs">
+                    GETSF</span> Extraction Catalog</a>
+                  </li>
+								</ul>
+
+								<h4><em>Hubble</em> (WFC3) image at <span class="nm">0.6</span> microns</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/ngc6960/veil_nebula.600.obs.png" 
+                  loading="lazy" alt="Supernova Remnant NGC6960: Hubble (WFC3) image at 0.6 microns"/>
+                </span>
+
+								<h4>Background of sources</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/ngc6960/veil_nebula.600.obs.sbackground.png" 
+                  loading="lazy" alt="Supernova Remnant NGC6960: Background of sources"/>
+                </span>
+
+								<h4>Background of filaments</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/ngc6960/veil_nebula.600.obs.fbackground.png" 
+                  loading="lazy" alt="Supernova Remnant NGC6960: Background of filaments"/>
+                </span>
+
+								<h4>Component of sources</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/ngc6960/veil_nebula.600.obs.sources.png" 
+                  loading="lazy" alt="Supernova Remnant NGC6960: Component of sources"/>
+                </span>
+
+								<h4>Component of filaments</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/ngc6960/veil_nebula.600.obs.filaments.png" 
+                  loading="lazy" alt="Supernova Remnant NGC6960: Component of filaments"/>
+                </span>
+
+								<h4>Extracted sources (footprints)</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/ngc6960/veil_nebula.600.sources.foo.600.det.src.png" 
+                  loading="lazy" alt="Supernova Remnant NGC6960: Extracted sources (footprints)"/>
+                </span>
+
+								<h4>Component of filaments (skeletons on scales <span class="nm">0.2</span>&ndash;<span class="nm" 
+                 >2</span>")</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/ngc6960/veil_nebula.600.det.filaments+ske.global.png" 
+                  loading="lazy" alt="Supernova Remnant NGC6960: Component of filaments (skeletons on scales 0.2–2&quot;)"/>
+                </span>
+
+								<h4>Component of filaments (skeletons on scales ~<span class="nm">2</span>")</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/ngc6960/veil_nebula.600.det.filaments+ske.0002as.s02.png" 
+                  loading="lazy" alt="Supernova Remnant NGC6960: Component of filaments (skeletons on scales ~2&quot;)"/>
+                </span>
+
+<!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
+
+								<h3 class="major gold s10-8">
+                   Star-Forming Cloud L1688</h3>
+<p>
+  L1688 was observed with <em>Spitzer</em> in the IRAC <span class="nm">8</span> &mu;m waveband 
+  (<a href="https://doi.org/10.1086/321639">Evans et al 2009</a>). The
+  <a href="https://sha.ipac.caltech.edu/applications/Spitzer/SHA/">image</a> below with an angular resolution of 
+  <span class="nm">6</span>" shows a complex intensity distribution in this well-known star-forming region, with the
+  background varying by almost two orders of magnitude and many sources situated in both faint and bright background areas. For this
+  source and filament extraction with <span class="gs"><em>getsf</em></span>, a maximum size of
+  <span class="nm">30</span>" of the sources and filaments of interest was adopted.
+</p>
+								<ul class="actions">
+                  <li><a
+                    download class="button icon solid fa-download b3d" 
+                    href="illustrations/applications/l1688/oph-L1688.008.sources.ok.cat"><span class="gs">
+                    GETSF</span> Extraction Catalog</a>
+                  </li>
+								</ul>
+
+								<h4><em>Spitzer</em> (IRAC) image at <span class="nm">8</span> microns</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/l1688/oph-L1688.008.obs.png" 
+                  loading="lazy" alt="Star-Forming Cloud L1688: Spitzer (IRAC) image at 8 microns"/>
+                </span>
+
+								<h4>Background of sources</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/l1688/oph-L1688.008.obs.sbackground.png" 
+                  loading="lazy" alt="Star-Forming Cloud L1688: Background of sources"/>
+                </span>
+
+								<h4>Background of filaments</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/l1688/oph-L1688.008.obs.fbackground.png" 
+                  loading="lazy" alt="Star-Forming Cloud L1688: Background of filaments"/>
+                </span>
+
+								<h4>Component of sources</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/l1688/oph-L1688.008.obs.sources.png" 
+                  loading="lazy" alt="Star-Forming Cloud L1688: Component of sources"/>
+                </span>
+
+								<h4>Component of filaments</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/l1688/oph-L1688.008.obs.filaments.png" 
+                  loading="lazy" alt="Star-Forming Cloud L1688: Component of filaments"/>
+                </span>
+
+								<h4>Extracted sources (footprints)</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/l1688/oph-L1688.008.sources.foo.008.det.src.png" 
+                  loading="lazy" alt="Star-Forming Cloud L1688: Extracted sources (footprints)"/>
+                </span>
+
+								<h4>Extracted filaments (skeletons on scales <span class="nm">6</span>&ndash;<span class="nm" 
+                 >30</span>")</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/l1688/oph-L1688.008.det.filaments+ske.global.png" 
+                  loading="lazy" alt="Star-Forming Cloud L1688: Extracted filaments (skeletons on scales 6–30&quot;)"/>
+                </span>
+
+								<h4>Extracted filaments (skeletons on scales ~<span class="nm">30</span>")</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/l1688/oph-L1688.008.det.filaments+ske.0034as.s02.png" 
+                  loading="lazy" alt="Star-Forming Cloud L1688: Extracted filaments (skeletons on scales ~30&quot;)"/>
+                </span>
+
+<!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
+
+								<h3 class="major gold s10-8">
+                   Embedded Starless Core L1689B</h3>
+<p>
+  L1689B, one of the nearest well-resolved starless cores (a distance of 140 pc) embedded in a resolved filament, was observed with
+  <em>Herschel</em> in five PACS and SPIRE wavebands (<a href="https://doi.org/10.1051/0004-6361/201936442">Ladjelate et al. 2020</a>).
+  The <span class="nm">160</span>&ndash;<span class="nm">500</span> &mu;m 
+  <a href="http://gouldbelt-herschel.cea.fr/archives">images</a>
+  were used to compute a high-resolution (<span class="nm">13.5</span>") surface density image to illustrate the 
+  new extraction method on a single image. Besides the reduction of the number of images, the use of surface densities allows 
+  <span class="gs"><em>getsf</em></span> to catalog physical parameters of the core and filament. 
+  For this source and filament extraction with <span class="gs"><em>getsf</em></span>, a maximum size of
+  <span class="nm">90</span>" of the sources and <span class="nm">180</span>" of the filaments of interest 
+  was adopted.
+</p>
+								<ul class="actions">
+                  <li><a
+                    download class="button icon solid fa-download b3d" 
+                    href="illustrations/applications/l1689b/l1689b.163.sources.ok.cat"><span class="gs">
+                    GETSF</span> Extraction Catalog</a>
+                  </li>
+								</ul>
+
+								<h4>High-res (<span class="nm">13.5</span>") surface density</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/l1689b/l1689b.163.obs.png" 
+                  loading="lazy" alt="Embedded Starless Core L1689B: High-res (13.5&quot;) surface density"/>
+                </span>
+
+								<h4>Background of sources</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/l1689b/l1689b.163.obs.sbackground.png" 
+                  loading="lazy" alt="Embedded Starless Core L1689B: Background of sources"/>
+                </span>
+
+								<h4>Background of filaments</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/l1689b/l1689b.163.obs.fbackground.png" 
+                  loading="lazy" alt="Embedded Starless Core L1689B: Background of filaments"/>
+                </span>
+
+								<h4>Component of sources</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/l1689b/l1689b.163.obs.sources.png" 
+                  loading="lazy" alt="Embedded Starless Core L1689B: Component of sources"/>
+                </span>
+
+								<h4>Component of filaments</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/l1689b/l1689b.163.obs.filaments.png" 
+                  loading="lazy" alt="Embedded Starless Core L1689B: Component of filaments"/>
+                </span>
+
+								<h4>Extracted sources (footprints)</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/l1689b/l1689b.163.sources.foo.163.det.src.png" 
+                  loading="lazy" alt="Embedded Starless Core L1689B: Extracted sources (footprints)"/>
+                </span>
+
+								<h4>Extracted filaments (skeletons on scales <span class="nm">14</span>&ndash;<span class="nm" 
+                 >200</span>")</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/l1689b/l1689b.163.det.filaments+ske.global.png" 
+                  loading="lazy" alt="Embedded Starless Core L1689B: Extracted filaments (skeletons on scales 14–200&quot;)"/>
+                </span>
+
+								<h4>Extracted filaments (skeletons on scales ~<span class="nm">200</span>")</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/l1689b/l1689b.163.det.filaments+ske.0216as.s02.png" 
+                  loading="lazy" alt="Embedded Starless Core L1689B: Extracted filaments (skeletons on scales ~200&quot;)"/>
+                </span>
+
+<!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
+
+								<h3 class="major gold s10-8">
+                   Star-Forming Cloud NGC6334</h3>
+<p>
+  NGC6334 was observed with <em>APEX</em> at <span class="nm">350</span> &mu;m, equipped with the ArT&#233;MiS camera 
+  (<a href="https://doi.org/10.1051/0004-6361/201628378">Andr&#233; et al. 2016</a>). The 
+  <a href="https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/592/A54">image</a> below
+  with an angular resolution of <span class="nm">8</span>" represents an improvement by a factor of 3 with respect to 
+  the <em>Herschel</em> images at <span class="nm">350</span> &mu;m. Subtraction of the correlated sky noise resulted in 
+  the image that has no signals on spatial scales above <span class="nm">120</span>" 
+  (<a href="https://doi.org/10.1051/0004-6361/201628378">Andr&#233; et al. 2016</a>). Therefore, 
+  the large-scale background and the zero level of the image are not known and the structures in the image are smaller than the largest 
+  scale. Fortunately, such observational problems are totally unimportant for <span class="gs"><em>getsf</em></span>. 
+  For this source and filament extraction with <span class="gs"><em>getsf</em></span>, a maximum size of
+  <span class="nm">30</span>" of the sources and filaments of interest was adopted.
+</p>
+								<ul class="actions">
+                  <li><a
+                    download class="button icon solid fa-download b3d" 
+                    href="illustrations/applications/ngc6334/ngc6334.350.sources.ok.cat"><span class="gs">
+                    GETSF</span> Extraction Catalog</a>
+                  </li>
+								</ul>
+
+								<h4><em>APEX</em> (ARTEMIS) image at <span class="nm">350</span> microns</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/ngc6334/ngc6334.350.obs.png" 
+                  loading="lazy" alt="Star-Forming Cloud NGC6334: APEX (ARTEMIS) image at 350 microns"/>
+                </span>
+
+								<h4>Background of sources</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/ngc6334/ngc6334.350.obs.sbackground.png" 
+                  loading="lazy" alt="Star-Forming Cloud NGC6334: Background of sources"/>
+                </span>
+
+								<h4>Background of filaments</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/ngc6334/ngc6334.350.obs.fbackground.png" 
+                  loading="lazy" alt="Star-Forming Cloud NGC6334: Background of filaments"/>
+                </span>
+
+								<h4>Component of sources</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/ngc6334/ngc6334.350.obs.sources.png" 
+                  loading="lazy" alt="Star-Forming Cloud NGC6334: Component of sources"/>
+                </span>
+
+								<h4>Component of filaments</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/ngc6334/ngc6334.350.obs.filaments.png" 
+                  loading="lazy" alt="Star-Forming Cloud NGC6334: Component of filaments"/>
+                </span>
+
+								<h4>Extracted sources (footprints)</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/ngc6334/ngc6334.350.sources.foo.350.det.src.png" 
+                  loading="lazy" alt="Star-Forming Cloud NGC6334: Extracted sources (footprints)"/>
+                </span>
+
+								<h4>Extracted filaments (skeletons on scales <span class="nm">8</span>&ndash;<span class="nm" 
+                 >30</span>")</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/ngc6334/ngc6334.350.det.filaments+ske.global.png" 
+                  loading="lazy" alt="Star-Forming Cloud NGC6334: Extracted filaments (skeletons on scales 8–30&quot;)"/>
+                </span>
+
+								<h4>Extracted filaments (skeletons on scales ~<span class="nm">30</span>")</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/ngc6334/ngc6334.350.det.filaments+ske.0032as.s02.png" 
+                  loading="lazy" alt="Star-Forming Cloud NGC6334: Extracted filaments (skeletons on scales ~30&quot;)"/>
+                </span>
+
+<!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
+
+								<h3 class="major gold s10-8">
+                   Star-Forming Cloud Orion A</h3>
+<p>
+  Orion A was observed with <em>JCMT</em> at <span class="nm">450</span> and <span class="nm">850</span> &mu;m 
+  with the SCUBA-2 camera (<a href="https://doi.org/10.3847/1538-4357/833/1/44">Lane et al. 2016</a>) with angular resolutions of 
+  <span class="nm">9.8</span>" and <span class="nm">14.6</span>", respectively. The 
+  <span class="nm">850</span> &mu;m 
+  <a href="https://www.canfar.net/storage/list/AstroDataCitationDOI/CISTI.CANFAR/16.0008/data">image</a> below displays the northern 
+  part of the integral-shaped filament (ISF). Like with other ground-based submillimeter observations that must subtract sky background, 
+  large-scale emission in the images has been filtered out (<a href="https://doi.org/10.3847/1538-4365/aada7f">Kirk et al. 2018</a>). 
+  For this two-wavelength <span class="gs"><em>getsf</em></span> extraction in both <span class="nm">450</span> 
+  and <span class="nm">850</span> &mu;m images, a maximum size of {<span class="nm">20, 30</span>}" of the sources 
+  and {<span class="nm">30, 45</span>}" of the filaments of interest was adopted.  
+</p>
+								<ul class="actions">
+                  <li><a
+                    download class="button icon solid fa-download b3d" 
+                    href="illustrations/applications/oriona/oriona.sw.sources.ok.cat"><span class="gs">
+                    GETSF</span> Extraction Catalog</a>
+                  </li>
+								</ul>
+
+								<h4><em>JCMT</em> (SCUBA-2) image at <span class="nm">850</span> microns</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/oriona/orionA.850.obs.png" 
+                  loading="lazy" alt="Star-Forming Cloud Orion A: JCMT (SCUBA-2) image at 850 microns"/>
+                </span>
+
+								<h4>Background of sources (<span class="nm">850</span> microns)</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/oriona/orionA.850.obs.sbackground.png" 
+                  loading="lazy" alt="Star-Forming Cloud Orion A: Background of sources (850 microns)"/>
+                </span>
+
+								<h4>Background of filaments (<span class="nm">850</span> microns)</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/oriona/orionA.850.obs.fbackground.png" 
+                  loading="lazy" alt="Star-Forming Cloud Orion A: Background of filaments (850 microns)"/>
+                </span>
+
+								<h4>Component of sources (<span class="nm">850</span> microns)</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/oriona/orionA.850.obs.sources.png" 
+                  loading="lazy" alt="Star-Forming Cloud Orion A: Component of sources (850 microns)"/>
+                </span>
+
+								<h4>Component of filaments (<span class="nm">850</span> microns)</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/oriona/orionA.850.obs.filaments.png" 
+                  loading="lazy" alt="Star-Forming Cloud Orion A: Component of filaments (850 microns)"/>
+                </span>
+
+								<h4>Extracted sources (footprints)</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/oriona/orionA.sw.sources.foo.850.det.src.png" 
+                  loading="lazy" alt="Star-Forming Cloud Orion A: Extracted sources (footprints)"/>
+                </span>
+
+								<h4>Extracted filaments (skeletons on scales <span class="nm">14.5</span>&ndash;<span class="nm" 
+                 >45</span>")</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/oriona/orionA.850.det.filaments+ske.global.png" 
+                  loading="lazy" alt="Star-Forming Cloud Orion A: Extracted filaments (skeletons on scales 14.5–45&quot;)"/>
+                </span>
+
+								<h4>Extracted filaments (skeletons on scales ~<span class="nm">45</span>")</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/oriona/orionA.850.det.filaments+ske.0039as.s02.png" 
+                  loading="lazy" alt="Star-Forming Cloud Orion A: Extracted filaments (skeletons on scales ~45&quot;)"/>
+                </span>
+
+<!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
+
+								<h3 class="major gold s10-8">
+                   Star-Forming Cloud W43-MM1</h3>
+<p>
+  W43-MM1 was observed with the 12-m array of the <em>ALMA</em> interferometer (baselines 13&ndash;1045 m) in the 233 GHz band centered 
+  at <span class="nm">1300</span> &mu;m (<a href="https://doi.org/10.1038/s41550-018-0452-x">Motte et al. 2018</a>;
+  <a href="https://doi.org/10.1051/0004-6361/201937046">Nony et al. 2020</a>). The small image below with an angular resolution of 
+  <span class="nm">0.44</span>" contains spatial scales of up to <span class="nm">12</span>", beyond which 
+  the interferometer was insensitive to the emission. For this source and filament extraction with 
+  <span class="gs"><em>getsf</em></span>, a maximum size of <span class="nm">0.8</span>" of the sources 
+  and <span class="nm">1.3</span>" of the filaments of interest was adopted.
+</p>
+								<ul class="actions">
+                  <li><a
+                    download class="button icon solid fa-download b3d" 
+                    href="illustrations/applications/w43mm1/w43-mm1.1000.sources.foo.1000.det.src.png"><span class="gs">
+                    GETSF</span> Extraction Catalog</a>
+                  </li>
+								</ul>
+
+								<h4><em>ALMA</em> (12-m array) image at <span class="nm">1.3</span> mm</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/w43mm1/w43-mm1.1000.obs.png" 
+                  loading="lazy" alt="Star-Forming Cloud W43-MM1: ALMA (12-m array) image at 1.3 mm"/>
+                </span>
+
+								<h4>Background of sources</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/w43mm1/w43-mm1.1000.obs.sbackground.png" 
+                  loading="lazy" alt="Star-Forming Cloud W43-MM1: Background of sources"/>
+                </span>
+
+								<h4>Background of filaments</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/w43mm1/w43-mm1.1000.obs.fbackground.png" 
+                  loading="lazy" alt="Star-Forming Cloud W43-MM1: Background of filaments"/>
+                </span>
+
+								<h4>Component of sources</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/w43mm1/w43-mm1.1000.obs.sources.png" 
+                  loading="lazy" alt="Star-Forming Cloud W43-MM1: Component of sources"/>
+                </span>
+
+								<h4>Component of filaments</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/w43mm1/w43-mm1.1000.obs.filaments.png" 
+                  loading="lazy" alt="Star-Forming Cloud W43-MM1: Component of filaments"/>
+                </span>
+
+								<h4>Extracted sources (footprints)</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/w43mm1/w43-mm1.1000.sources.foo.1000.det.src.png" 
+                  loading="lazy" alt="Star-Forming Cloud W43-MM1: Extracted sources (footprints)"/>
+                </span>
+
+								<h4>Extracted filaments (skeletons on scales <span class="nm">0.8</span>&ndash;<span class="nm" 
+                 >1.3</span>")</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/w43mm1/w43-mm1.1000.det.filaments+ske.global.png" 
+                  loading="lazy" alt="Star-Forming Cloud W43-MM1: Extracted filaments (skeletons on scales 0.8–1.3&quot;)"/>
+                </span>
+
+								<h4>Extracted filaments (skeletons on scales ~<span class="nm">2</span>")</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/w43mm1/w43-mm1.1000.det.filaments+ske.0002as.s02.png" 
+                  loading="lazy" alt="Star-Forming Cloud W43-MM1: Extracted filaments (skeletons on scales ~2&quot;)"/>
+                </span>
+
+<!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
+
+								<h3 class="major gold s10-8">
+                   Sasha</h3>
+<p> 
+  This man photographed himself in July 2019 with a smartphone <em>Samsung Galaxy S9 Edge</em> from a distance of ~60 cm. 
+  The JPEG image was then converted to the FITS format using <a href="https://www.imagemagick.org"><em>ImageMagick</em></a>
+  and the resulting 661&nbsp;&times;&nbsp;661-pixels image was arbitrarily assigned a <span class="nm">2</span>" pixel size 
+  and an angular resolution of <span class="nm">6</span>". The pixel values were assumed to have the units of MJy/sr. 
+  For this source and filament extraction with <span class="gs"><em>getsf</em></span>, a maximum size of 
+  <span class="nm">6</span>" of the sources and <span class="nm">15</span>" of the filaments of 
+  interest was adopted.
+</p>
+								<ul class="actions">
+                  <li><a
+                    download class="button icon solid fa-download b3d" 
+                    href="illustrations/applications/sasha/sasha.100.sources.ok.cat"><span class="gs">
+                    GETSF</span> Extraction Catalog</a>
+                  </li>
+								</ul>
+
+								<h4>Original Image</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/sasha/sasha.100.obs.png" 
+                  loading="lazy" alt="Sasha: Original Image"/>
+                </span>
+
+								<h4>Background of sources</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/sasha/sasha.100.obs.sbackground.png" 
+                  loading="lazy" alt="Sasha: Background of sources"/>
+                </span>
+
+								<h4>Background of filaments</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/sasha/sasha.100.obs.fbackground.png" 
+                  loading="lazy" alt="Sasha: Background of filaments"/>
+                </span>
+
+								<h4>Component of sources</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/sasha/sasha.100.obs.sources.png" 
+                  loading="lazy" alt="Sasha: Component of sources"/>
+                </span>
+
+								<h4>Component of filaments</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/sasha/sasha.100.obs.filaments.png" 
+                  loading="lazy" alt="Sasha: Component of filaments"/>
+                </span>
+
+								<h4>Extracted sources (footprints)</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/sasha/sasha.100.sources.foo.100.det.src.png" 
+                  loading="lazy" alt="Sasha: Extracted sources (footprints)"/>
+                </span>
+
+								<h4>Extracted filaments (skeletons on scales <span class="nm">6</span>&ndash;<span class="nm" 
+                 >15</span>")</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/sasha/sasha.100.det.filaments+ske.global.png" 
+                  loading="lazy" alt="Sasha: Extracted filaments (skeletons on scales 6–15&quot;)"/>
+                </span>
+
+								<h4>Extracted filaments (skeletons on scales ~<span class="nm">15</span>")</h4>
+								<span class="image main fig">
+                  <img src="illustrations/applications/sasha/sasha.100.det.filaments+ske.0017as.s02.png" 
+                  loading="lazy" alt="Sasha: Extracted filaments (skeletons on scales ~15&quot;)"/>
+                </span>
+
+<!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
+
+                <p class="mt10">
+                  <a class="pnav" href="#support">&lt;&nbsp;Support</a>
+                  <a class="pnav fr" href="#method" >Method&nbsp;&gt;</a>
+                </p>
+							</article>
+
+<!--|||||||||||||||||||||  M E T H O D  |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||-->
+
+							<article id="method">
+
+								<h2 class="major gold">
+                  Extraction Method</h2>
+<p>
+  Flexible multi-wavelength design enables <span class="gs"><em>getsf</em></span> to handle from one up to 99 images, 
+  not necessarily all of them observed in different wavebands. Any subset of the input images, deemed beneficial for the detection 
+  purposes, can be used to identify the sources and filaments, whereas measurements of the detected sources and filaments are 
+  provided for all input images. In a non-standard application, the method can also be employed for the position-velocity cubes, 
+  if the latter are split into separate images along the velocity axis. The method is almost universally applicable &ndash; it 
+  has been tested on a very wide range of various astronomical observations, numerical simulations, and even digital photographs. 
+</p><p>
+  The method is designed and expected to work for all "normal" images, that are not very sparse: most pixels must contain detectable 
+  signals (measurable data). Examples of the images, for which <span class="gs"><em>getsf</em></span> might not produce 
+  reliable results, are some <em>extremely</em> faint X-ray or UV low-count images that have isolated spiking pixels, surrounded by 
+  large areas of pixels that were not assigned any detectable signal. On the other extreme, the images suitable for 
+  <span class="gs"><em>getsf</em></span> must not be <em>extremely</em> smooth: they must have some variations on spatial 
+  scales of the order of angular resolution. For both types of non-standard images, <span class="gs"><em>getsf</em></span> 
+  would still work and complete extractions, but its results might not be reliable. This is because the method relies on the standard 
+  deviations of the background or noise fluctuations outside structures at each of its processing steps and the values in such unusual 
+  images may not correctly represent the statistics of the observed data.
+</p><p>
+  Main processing steps of <span class="gs"><em>getsf</em></span>:
+</p>              
+<ol>
+	<li class="gs"><span class="wt">
+    Preparation of a complete set of images on the same grid of pixels and optional derivation of high-resolution surface densities 
+    and dust temperatures.
+  </span></li>
+	<li class="gs"><span class="wt">
+    Separation of the structural components of sources and filaments from each other and from their backgrounds using spatially 
+    decomposed images.
+  </span></li>
+	<li class="gs"><span class="wt">
+    Flattening of the residual noise and background fluctuations in the images of the separated components of sources and filaments.
+  </span></li>
+	<li class="gs"><span class="wt">
+    Combination of the flattened components of sources and filaments over several (or all) wavebands in their spatially decomposed 
+    images.
+  </span></li>
+	<li class="gs"><span class="wt">
+    Detection of sources (positions) and filaments (skeletons) in the combined images of the components in their spatially decomposed 
+    images.
+  </span></li>
+	<li class="gs"><span class="wt">
+    Measurements of the properties of detected sources and filaments, creation of the multi-wavelength output catalogs and images.
+  </span></li>
+</ol>
+<p style="margin-top: -3mm">
+  In the <span class="gs"><em>getsf</em></span> flowchart, the colored blocks highlight the steps of 
+  <span style="color:#F0D5FD;">preparation</span>, <span style="color:#C6DFFC;">background subtraction</span>, 
+  <span style="color:#E8FCC6;">image flattening</span>, and <span style="color:#FCC6C6;">extraction</span> of sources and filaments:
+</p>
+								<span class="image main" style="margin-top: 5.5mm; margin-bottom: 4.5mm">
+                  <img src="illustrations/flowchart/getsf.flowchart.grayback.trim.png" 
+                  loading="lazy" alt="Sasha: Extracted filaments (skeletons on scales ~15&quot;)"/>
+                </span>
+<p>
+  The method has a single user-definable parameter (per image): the maximum size of the structures of interest to extract.
+  This parameter is determined by users from the images on the basis of their research interests. 
+</p><p>
+  Before starting any extraction, it is necessary to formulate the aim of the study &ndash; what structures of interest must be 
+  extracted. The method knows and is able to separate three types of structures: sources, filaments, and backgrounds. To separate 
+  the structural components with <span class="gs"><em>getsf</em></span>, the maximum size 
+  <span class="nm"><em>X</em></span> of the sources and <span class="nm"><em>Y</em></span> of the filaments 
+  of interest need to be manually (visually) estimated from the prepared images, independently for each waveband. This can be 
+  accomplished by opening an image in <span class="nm"><em>ds9</em></span>, finding the largest structure 
+  of interest, and placing a circular region, fully covering its width.
+</p><p>
+  The maximum sizes <span class="nm"><em>X</em></span> and <span class="nm"><em>Y</em></span> are defined as the 
+  footprint radii (arcsec) of the largest source and the widest filament, respectively, to be extracted. A footprint size has the meaning 
+  of a full width at zero (background) level: the largest two-sided extent from a source peak or filament crest, where that structure is 
+  still visible in the image against its background. For a Gaussian intensity distribution, the footprint radius is slightly larger than 
+  the half-maximum width <span class="nm"><em>H</em></span>. For a power-law intensity profile, the footprint radius may become
+  much larger than <span class="nm"><em>H</em></span>. If the widest filaments of interest are blended (overlapping each other 
+  with their footprints), the <span class="nm"><em>Y</em></span> values must be increased accordingly, to approximate the full 
+  extent of the blend. In contrast, it is not necessary to adjust <span class="nm"><em>X</em></span> for blended sources, 
+  because their final backgrounds are determined from their footprints at the measurement step.
+</p><p>
+  It is not necessary (also not possible) to evaluate the maximum size parameter <span class="nm"><em>X</em></span> and
+  <span class="nm"><em>Y</em></span> very precisely; an accuracy of 50% is quite sufficient. Its purpose is to set a reasonable 
+  limit to the spatial scales, when separating the structural components, and to the size of the structures to be measured and cataloged. 
+  Indeed, <span class="gs"><em>getsf</em></span> works with spatially-decomposed images and it needs to know the maximum 
+  scale. It makes no sense to perform the decomposition up to a very large scale, if the extraction is aimed at much smaller sources or 
+  narrower filaments. The method has no limitations with respect to the sizes (widths) of the structures to extract. However, it is 
+  important to avoid detecting, measuring, and cataloging the peaks that are unnecessarily too wide, because they would likely overlap 
+  with other sources of interest, which potentially would make their measurements less accurate.
+</p>
+								<ul class="actions">
+                  <li><a
+                    download class="button icon solid fa-download b3d" 
+                    href="aa39913-20-Men'shchikov2021.pdf"><span class="gs">
+                    GETSF</span> Paper</a>
+                  </li>
+
+                  <li><a
+                    download class="button icon solid fa-download b3d" 
+                    href="getsf.guide.pdf"><span class="gs">
+                    GETSF</span> Guide</a>
+                  </li>
+								</ul>
+
+								<h3 class="major gold s10-8">
+                  Preparation of images</h3>
+
+								<h4>High-resolution surface density</h4>
+								<span class="image main fig">
+                  <img src="illustrations/highres/bench.hi.surface.density.r13p5.png" 
+                  loading="lazy" alt="Preparation of images: High-resolution surface density"/>
+                </span>
+
+								<h3 class="major gold s10-8">
+                  Separation of components</h3>
+
+								<h4>Spatial decomposition (<span class="nm">4</span>&ndash;<span class="nm">1400</span>", 
+                  selected scales)</h4>
+								<span class="image main fig">
+                  <img src="illustrations/separation/bench-src.decomposition.animated.gif" 
+                  loading="lazy" alt="Separation of components: Spatial decomposition (4–1400&quot;, selected scales)"/>
+                </span>
+
+								<h4>Component of sources</h4>
+								<span class="image main fig">
+                  <img src="illustrations/separation/bench.165.obs.bgs.s150as.png" 
+                  loading="lazy" alt="Separation of components: Component of sources"/>
+                </span>
+
+								<h4>Background of sources</h4>
+								<span class="image main fig">
+                  <img src="illustrations/separation/bench.165.obs.bg.s150as.png" 
+                  loading="lazy" alt="Separation of components: Background of sources"/>
+                </span>
+
+								<h4>Component of filaments</h4>
+								<span class="image main fig">
+                  <img src="illustrations/separation/bench.165.obs.bgs.s350as.png" 
+                  loading="lazy" alt="Separation of components: Component of filaments"/>
+                </span>
+
+								<h4>Background of filaments</h4>
+								<span class="image main fig">
+                  <img src="illustrations/separation/bench.165.obs.bg.s350as.png" 
+                  loading="lazy" alt="Separation of components: Background of filaments"/>
+                </span>
+
+								<h3 class="major gold s10-7">
+                  Taurus, Aquila, and IC 5146</h3>
+<p>
+  The surface densities of the filaments in three well-studied star-forming regions in Taurus, Aquila, and IC&nbsp;5146 were derived 
+  from their images (at <span class="nm">160</span>&ndash;<span class="nm">500</span> &mu;m) obtained with the 
+  <em>Herschel</em> Space Observatory (HGBS key project, <a href="https://doi.org/10.1051/0004-6361/201014666">Ph. Andr&#233;</a>). 
+  They demonstrate that the observed filaments are highly sub-structured and their shapes, traced by their skeletons, are very 
+  different on various spatial scales. Therefore, when studying filaments, it is necessary to detect their skeletons on those scales 
+  that correspond to the widths of the structures being studied. 
+</p>
+								<h4 style="margin-top: 6mm;"><span class="gs">Taurus</span> filaments on scales 
+                  <span class="nm">18</span>&ndash;<span class="nm">576</span>"</h4>
+
+								<span class="image main fig">
+                  <img src="illustrations/filaments/taurus.filaments.scales.animated.gif" 
+                  loading="lazy" alt="Taurus, Aquila, and IC 5146: Taurus filaments on scales 18–576&quot;"/>
+                </span>
+
+								<h4><span class="gs">Aquila</span> filaments on scales 
+                  <span class="nm">18</span>&ndash;<span class="nm">576</span>"</h4>
+
+								<span class="image main fig">
+                  <img src="illustrations/filaments/aquila.filaments.scales.animated.gif" 
+                  loading="lazy" alt="Taurus, Aquila, and IC 5146: Aquila filaments on scales 18–576&quot;"/>
+                </span>
+
+								<h4><span class="gs">IC 5146</span> filaments on scales
+                  <span class="nm">18</span>&ndash;<span class="nm">576</span>"</h4>
+
+								<span class="image main fig">
+                  <img src="illustrations/filaments/ic5146.filaments.scales.animated.gif" 
+                  loading="lazy" alt="Taurus, Aquila, and IC 5146: IC 5146 filaments on scales 18–576&quot;"/>
+                </span>
+
+                <p class="mt10">
+                  <a class="pnav" href="#intro">&lt;&nbsp;Intro</a>
+                  <a class="pnav fr" href="#code" >Code&nbsp;&gt;</a>
+                </p>
+							</article>
+
+<!--|||||||||||||||||||||  C O D E  |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||-->
+
+							<article id="code">
+
+								<h2 class="major gold">
+                  Numerical Code</h2>
+<p>
+  The method has been developed as a Bash script <span class="gs"><em>getsf</em></span> that executes a suite of 
+  utilities doing most of the numerical computations. Linux or macOS with 
+  <a href="https://software.intel.com/content/www/us/en/develop/tools/oneapi/components/fortran-compiler.html"><em>ifort</em></a>
+  or <a href="https://github.com/fxcoudert/gfortran-for-macOS/releases"><em>gfortran</em></a> can be used to install the code. 
+  To read and write FITS images, it uses <a href="https://heasarc.gsfc.nasa.gov/fitsio/"><em>cfitsio</em></a>
+  (<a href="https://ui.adsabs.harvard.edu/abs/1999ASPC..172..487P">Pence 1999</a>); for resampling and reprojecting images, 
+  it executes <a href="https://www.astromatic.net/software/swarp"><em>swarp</em></a>
+  (<a href="https://ui.adsabs.harvard.edu/abs/2002ASPC..281..228B">Bertin et al. 2002</a>); for determining source 
+  coordinates (&alpha;, &delta;), it employs <span class="nm"><em>xy2sky</em></span> from 
+  <a href="http://tdc-www.harvard.edu/wcstools/"><em>wcstools</em></a>
+  (<a href="https://ui.adsabs.harvard.edu/abs/2002ASPC..281..169M">Mink 2002</a>); colored screen output is produced by 
+  <span class="nm"><em>highlight</em></span> (<a href="http://www.andre-simon.de/">Andr&#233; Simon</a>).
+</p><p>
+  The <span class="hl">latest</span> version can be downloaded below. When downloading 
+  <span class="gs"><em>getsf</em></span> for the first time, users are requested to register to obtain
+  notifications on updated versions.
+</p>
+                <ul class="actions">
+                  <script>  // type="text/javascript"
+                    user="alexander.menshchikov"; domain="cea.fr"
+                    document.write('<li><a href="mailto:' + user + '@' + domain +
+                   '?subject=GETSF User Registration&body=First name: %0D%0A%0D%0A Last name: %0D%0A%0D%0A Institute: %0D%0A%0D%0A eMail: "'
+                 + ' class="button icon solid b3d">Registration</a></li>');
+                  </script>
+                  
+                  <li><a
+                    download class="button icon solid fa-download b3d" 
+                    href="getsf.v260706.zip"><span class="gs">
+                    GETSF</span> 260706</a>
+                  </li>
+
+                  <li><a
+                    download class="button icon solid fa-download b3d"
+                    href="getsf.guide.pdf"><span class="gs">
+                    GETSF</span> Guide</a>
+                  </li>
+                </ul>
+<p>
+  The <span class="hl">initial</span> reference version of the code and results of a 
+  <span class="hl">validation</span>  extraction can also be downloaded below. They are made available for 
+  those who feel the need to have the same version of the code that was used in the published paper and for those who want to validate their
+  <span class="gs"><em>getsf</em></span> installation and configuration file by comparing their results with a reference 
+  extraction of sources and filaments in a very small simulated image.
+</p>
+                <ul class="actions">
+                  <li><a
+                    download class="button icon solid fa-download b3d" 
+                    href="getsf.v210414.zip"> Initial <span class="gs">
+                    GETSF</span> 210414</a>
+                  </li>
+
+                  <li><a
+                    download class="button icon solid fa-download b3d" 
+                    href="getsf.validation.zip">
+                    Validation Extraction</a>
+                  </li>
+                </ul>
+<p>
+  Note that <span class="gs"><em>getsf</em></span> may be corrected or improved in the future and that only the 
+most recent version is supported.
+</p>
+
+								<h3 class="major gold s8-6">
+                  Notable Improvements or New Features</h3>
+
+<!-- Set the revision number of the release that includes hicorrect. -->
+<p>
+<span class="gs">&#8226;</span> &nbsp;Revision <span class="hl">26MMDD</span> (new feature). 
+This version of <span class="gs"><em>getsf</em></span> includes a new utility <span class="gs"><em>hicorrect</em></span> 
+that corrects surface densities derived by fitting a single modified blackbody to the intensities of each pixel. Such surface densities 
+are underestimated wherever the dust temperature varies along the line of sight, by more than a factor of 2 in the densest structures. 
+The utility is called by <span class="gs"><em>hires</em></span>, which now produces the corrected surface densities and 
+temperatures automatically. It can also be applied to surface density images derived by other methods or with older versions of 
+<span class="gs"><em>hires</em></span> (see <a href="getsf.guide.pdf">User's Guide</a> for details).
+</p>
+<p>
+<span class="gs">&#8226;</span> &nbsp;Revision <span class="hl">260706</span> (improvement). 
+  This version of <span class="gs"><em>getsf</em></span> substantially improves the interpolated backgrounds of sources. Instead 
+of the simple interpolation along 4 directions used previously, <span class="gs"><em>cleanbg</em></span> now interpolates along 
+an arbitrary number of directions (16 by default). This eliminates the linear artifacts that sometimes appeared 
+in complex surroundings with the simpler algorithm. This version also corrects the <span class="gs"><em>tools</em></span> 
+functions <span class="gs"><em>fftconvolve</em></span>, <span class="gs"><em>rlft3</em></span>, and 
+  <span class="gs"><em>fourn</em></span> to eliminate very low-level stripes in convolved images.
+</p>
+<p>
+  <span class="gs">&#8226;</span> &nbsp;Revision <span class="hl">250609</span> (new feature). 
+  This version of <span class="gs"><em>getsf</em></span> enables filament measurements on all spatial scales.
+  Previously, measurements were done only on the scale of the maximum width of the filaments of interest, defined in the configuration 
+  file, because the background of filaments is normally derived for that scale only, so the background subtraction is not accurate for 
+  much narrower filaments. To derive additional backgrounds on smaller scales and obtain consistent measurements, it is necessary to 
+  make several short runs of <span class="gs"><em>getsf</em></span> for a few processing steps, setting smaller values of
+  the maximum width of the filaments in the configuration file (see <a href="getsf.guide.pdf">User's Guide</a> for details).
+</p>
+<p>
+  <span class="gs">&#8226;</span> &nbsp;Revision <span class="hl">250603</span> (new feature). 
+  Starting with this version, <span class="gs"><em>getsf</em></span> includes a new utility 
+  <span class="gs"><em>fixskels</em></span> that recreates scale-dependent skeletons as isolated ones 
+&ndash; not overlapping with skeletons on any of the larger scales. The global skeletons are now correctly obtained by a 
+  simple summation of the isolated scale-dependent skeletons over all scales. The new global skeletons provide an accurate visualization 
+of detected filaments on all spatial scales. They can also be used for filament measurements outside 
+<span class="gs"><em>getsf</em></span>, if a user finds it useful. In this version, the structure of the subdirectories for 
+the resulting skeletons and filaments was slightly rearranged, and some output files were renamed to better reflect their contents.
+</p>
+<p>
+  <span class="gs">&#8226;</span> &nbsp;Revision <span class="hl">241206</span> (improvement). 
+  This version improves the production of filament footprints by <span class="gs"><em>fmeasure</em></span> and corrects the 
+calculation of the masses and linear densities of filaments over the one-sided footprints. As a result, the masses and linear 
+densities of some blended filaments may change. Images of the one-sided footprints are no longer created.
+</p>
+<p>
+  <span class="gs">&#8226;</span> &nbsp;Revision <span class="hl">241122</span> (improvement). 
+  Starting with this version, <span class="gs"><em>getsf</em></span> produces filament measurements for only 
+  <span class="ap"><em>three</em></span>
+  spatial scales centered at the maximum width of the filaments of interest, set in the <span class="gs"><em>getsf</em></span> 
+  configuration file. This avoids confusion, because the meaning of the maximum width of filaments is somewhat different 
+  from that of the maximum size of sources, in the context of filament measurements. The background of filaments is determined for the 
+  filaments detected on spatial scales around the adopted maximum width, therefore subtraction of the background is valid only 
+  for those filaments. Measurements of the filaments detected on significantly different scales are likely to be inaccurate, because of 
+  the inappropriate background subtraction. To properly measure also the narrower (or wider) filaments detected on a smaller (or larger) 
+  spatial scale, <span class="gs"><em>getsf</em></span> must be additionally run using the corresponding smaller (or larger) 
+  value of the maximum width parameter in the configuration file.
+</p>
+<p>
+  <span class="gs">&#8226;</span> &nbsp;Revision <span class="hl">220627</span> (new feature). 
+  Starting with this version, <span class="gs"><em>getsf</em></span> includes <span class="gs"><em>makecube</em></span>, 
+  a new utility that creates 3D data cubes from separate 2D images to facilitate the analysis of extraction results, primarily when 
+  running <span class="gs"><em>getsf</em></span> on slices extracted from line data cubes.
+</p>
+<p>
+  <span class="gs">&#8226;</span> &nbsp;Revision <span class="hl">220610</span> (new feature). 
+  Starting with this version, <span class="gs"><em>getsf</em></span> creates <span class="nm"><em>ds9</em></span> 
+  region files for both sources (half-maximum and footprint ellipses) and filaments (global and scale-dependent skeletons) to facilitate 
+  their visualization and analyses. For best visibility of the shapes, <span class="gs"><em>getsf</em></span> defines a set of 
+  20 distinct colors:
+  <span style="color:#3ce04b;">gre</span> <!-- <span style="color:#3cb44b;font-weight:bold;">greo</span> -->
+  <span style="color:#7383ff;">blu</span> <!-- <span style="color:#4363d8;font-weight:bold;">bluo</span> -->
+  <span style="color:#ff9241;">ora</span> <!-- <span style="color:#f58231;font-weight:bold;">orao</span> -->
+  <span style="color:#a14eff;">pur</span> <!-- <span style="color:#911eb4;font-weight:bold;">puro</span> -->
+  <span style="color:#66ffff;">cya</span> <!-- <span style="color:#46f0f0;font-weight:bold;">cyao</span> -->
+  <span style="color:#ff52ff;">mag</span> <!-- <span style="color:#f032e6;font-weight:bold;">mago</span> -->
+  <span style="color:#bcf60c;">lim</span> <!--  -->
+  <span style="color:#ffb5b5;">pin</span> <!-- <span style="color:#fabebe;font-weight:bold;">pino</span> -->
+  <span style="color:#00a0a0;">tea</span> <!-- <span style="color:#008080;font-weight:bold;">teao</span> -->
+  <span class="lv">lav</span> <!--  -->
+  <span style="color:#ba7334;">bro</span> <!-- <span style="color:#9a6324;font-weight:bold;">broo</span> -->
+  <span style="color:#f2f2ca;">bei</span> <!-- <span style="color:#fffac8;font-weight:bold;">beio</span> -->
+  <span style="color:#aa0000;">mar</span> <!-- <span style="color:#800000;font-weight:bold;">maro</span> -->
+  <span style="color:#aaffc3;">min</span> <!--  -->
+  <span style="color:#a5b500;">oli</span> <!-- <span style="color:#808000;font-weight:bold;">olio</span> -->
+  <span class="ap">apr</span> <!--  -->
+<!-- <span style="color:#0000a5;">nav</span> <span style="color:#000075;font-weight:bold;">navo</span> -->
+  <span style="color:#909090;">gra</span> <!-- <span style="color:#808080;font-weight:bold;">grao</span> -->
+  <span style="color:#f0194b;">red</span> <!-- <span style="color:#e6194b;font-weight:bold;">redo</span> -->
+  <span style="color:#fff019;">yel</span> <!-- <span style="color:#ffe119;font-weight:bold;">yelo</span> -->
+  <span class="wt">whi</span>, in addition to hundreds of other colors recognized by the region files. 
+</p>
+<!--<p>
+  <span class="gs">&#8226;</span> &nbsp;Revision <span class="hl">210915</span> (new feature). 
+  Starting with this version, <span class="gs"><em>getsf</em></span> provides also the measurements of filaments for the 
+  <span class="nm"><em>global</em></span> skeletons the same way the measurements are done for the set of scale-dependent 
+  skeletons. 
+</p>-->
+<p>
+  <span class="gs">&#8226;</span> &nbsp;Revision <span class="hl">210907</span> (new feature). 
+  Starting with this version, <span class="gs"><em>getsf</em></span> adds the <span class="nm"><em>global</em></span>, 
+  scale-independent skeletons to its output. Several users experienced difficulties analyzing the complex nature of observed filaments with 
+  the set of scale-dependent skeletons created by <span class="gs"><em>getsf</em></span>. In response, the updated 
+<span class="gs"><em>getsf</em></span> also produces images of the global skeletons tracing the filamentary structures on 
+  all scales, independently of the filament widths. To emphasize: the global skeletons are provided for <span><em>qualitative visualization 
+  and illustration purposes</em></span> &ndash; they are not as reliable as the scale-dependent skeletons, so they should not 
+  be used for measurements of the filaments. The global skeletons are approximately created from the scale-dependent skeletons within a range 
+  of scales of interest, up to the maximum filament width in the <span class="gs"><em>getsf</em></span> configuration file.
+</p>
+								<section>
+									<h3 class="major gold s8-8">
+                    GETSF Utilities and Scripts</h3>
+<p>
+  The following list of the <span class="gs"><em>getsf</em></span> utilities and scripts explains their purpose and 
+    functions. They are quite useful for command-line image manipulations, even when no source or filament extraction is needed. 
+  Their usage information is displayed when a utility is run without any parameter; they are sorted in decreasing order of their 
+  general usefulness outside <span class="gs"><em>getsf</em></span>.
+</p>
+									<div class="table-wrapper">
+										<table>
+											<tbody>
+												<tr>
+													<td><span class="gs">modfits</span></td>
+													<td>modify an image or its header in various ways: math transformations; profiling an image along a line; 
+                              image segmentation; filament skeletonization; removal of connected clusters of pixels; addition or removal 
+                              of border areas; correction of saturated or bad pixel areas; conversion of intensity units; changes of the 
+                              header keywords; <em>etc</em>.</td>
+												</tr>
+												<tr>
+													<td><span class="gs">operate</span></td>
+													<td>operate on two input images: addition, subtraction, multiplication, division; relative differencing; 
+                              minimization or maximization; extension or expansion of masks; copying of an image header; computation of 
+                              surface densities, temperatures, or intensities; <em>etc</em>.</td>
+												</tr>
+												<tr>
+													<td><span class="gs">imgstat</span></td>
+													<td>display and/or save image statistical quantities; produce mode-, mean-, or median-filtered images; compute 
+                              images of standard deviations, skewness, kurtosis; <em>etc</em>.</td>
+												</tr>
+												<tr>
+													<td><span class="gs">fftconv</span></td>
+													<td>fast Fourier transform or convolve an image with a few predefined kernels or an external kernel image</td>
+												</tr>
+												<tr>
+													<td><span class="gs">fitfluxes</span></td>
+													<td>fit spectral shapes of source fluxes or image pixel intensities to derive masses or surface densities</td>
+												</tr>
+												<tr>
+													<td><span class="gs">fixskels</span></td>
+													<td>recreate scale-dependent skeletons as isolated ones to produce global skeletons</td>
+												</tr>
+												<tr>
+													<td><span class="gs">convolve</span></td>
+													<td>convolve an image to a desired lower resolution</td>
+												</tr>
+												<tr>
+													<td><span class="gs">resample</span></td>
+													<td>resample and re-project an image with optional rotation</td>
+												</tr>
+												<tr>
+													<td><span class="gs">hires</span></td>
+													<td>derive high-resolution surface densities and temperatures</td>
+												</tr>
+												<tr>
+													<td><span class="gs">hicorrect</span></td>
+													<td>correct surface densities derived by single-temperature fitting for their underestimation</td>
+												</tr>
+												<tr>
+													<td><span class="gs">prepobs</span></td>
+													<td>convert all observed images to the same grid of pixels</td>
+												</tr>
+												<tr>
+													<td><span class="gs">installg</span></td>
+													<td>install <span class="gs"><em>getsf</em></span> on a computer system (macOS, Linux)</td>
+												</tr>
+												<tr>
+													<td><span class="gs">iospeed</span></td>
+													<td>test I/O speed of a hard drive for a specific image</td>
+												</tr>
+												<tr>
+													<td><span class="gs">readhead</span></td>
+													<td>display an image header or save selected keywords</td>
+												</tr>
+												<tr>
+													<td><span class="gs">cleanbg</span></td>
+													<td>interpolate background under footprints of sources</td>
+												</tr>
+												<tr>
+													<td><span class="gs">ellipses</span></td>
+													<td>overlay an image with ellipses of extracted sources</td>
+												</tr>
+												<tr>
+													<td><span class="gs">sfinder</span></td>
+													<td>detect sources in combined clean single-scale images</td>
+												</tr>
+												<tr>
+													<td><span class="gs">smeasure</span></td>
+													<td>measure and catalog properties of detected sources</td>
+												</tr>
+												<tr>
+													<td><span class="gs">fmeasure</span></td>
+													<td>measure and catalog properties of detected filaments</td>
+												</tr>
+												<tr>
+													<td><span class="gs">finalcat</span></td>
+													<td>produce the final multi-wavelength catalogs of sources</td>
+												</tr>
+												<tr>
+													<td><span class="gs">expanda</span></td>
+													<td>expand masked areas of an image to its edges</td>
+												</tr>
+												<tr>
+													<td><span class="gs">extractx</span></td>
+													<td>extract all FITS extensions into separate images</td>
+												</tr>
+												<tr>
+													<td><span class="gs">splitcube</span></td>
+													<td>split a FITS data cube into separate images</td>
+												</tr>
+												<tr>
+													<td><span class="gs">makecube</span></td>
+													<td>make a FITS data cube from separate images</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+                  <p style="margin-top: 3mm;">
+                    <a class="pnav" href="#method">&lt;&nbsp;Method</a>
+                    <a class="pnav fr" href="#bench" >Bench&nbsp;&gt;</a>
+                  </p>
+                </section>
+              </article>
+
+<!--|||||||||||||||||||||  B E N C H  |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||-->
+
+							<article id="bench">
+
+								<h2 class="major gold">
+                  Benchmarks</h2>
+<p>
+  The source and filament extraction methods are growing in numbers: in the area of star formation, a new method was published every
+  year or two within the seven-year period after the launch of <em>Herschel</em>.
+</p><p>
+  The various extraction tools often have completely different approaches and quality of their results can be expected to be very
+  different. The new developments are driven by new ideas and realization that existing tools, developed for older or simpler images, 
+  do not work well, when applied to more complex images, obtained with the improved technologies of new telescopes. Source and 
+  filament extraction methods are the critically important tools that must be calibrated and validated using a standard set of 
+  benchmark images with fully known properties of all components, before their astrophysical applications.
+</p><p>
+  It seems very unlikely that methods, based on very different approaches, would give consistent results in terms of detection
+  completeness, number of false positive detections, and measurement accuracy. In practice, various methods do perform very
+  differently, as can be shown quantitatively on simulated benchmarks with known properties of all components. This highlights the
+  need of systematic comparisons of different methods in order to understand their qualities, inaccuracies, and biases. There is a
+  real danger that application of different, uncalibrated methods for the same type of star formation studies would give
+  inconsistent, contradictory results and wrong conclusions, creating serious, lasting problems for the science. 
+</p><p>
+  It would be desirable to use the same extraction tool to exclude any biases or dissimilarities, caused by different methods. If a
+  new extraction method is to be used, it must be tested on standard benchmarks to ensure that its detection and measurement
+  qualities are consistent or better. This approach is usually practiced within research consortia, but this does not solve the
+  global problem that the results, obtained from the same data by different consortia or research groups using different tools may
+  still be affected by the uncalibrated (or suboptimal) tools used.
+</p><p> 
+  The new multi-wavelength benchmark, presented below, contains simulated <em>Herschel</em> images of a dense background cloud with 
+  strong nonuniform fluctuations, a wide dense filament with a power-law intensity profile, and hundreds of radiative transfer models 
+  of starless and protostellar cores with wide ranges of sizes, masses, and profiles. The simulated benchmark, in which parameters 
+  of all components are precisely known, allows quantitative analyses of extraction results and conclusive comparisons of different 
+  methods and their extraction completeness, reliability, and goodness, along with the detection and measurement accuracies. 
+</p><p> 
+  The benchmark can serve as a standard benchmark problem for source and filament extraction methods, allowing researchers perform 
+  their own tests of available methods to choose the most reliable and accurate one for their studies. The benchmark images, 
+  together with the truth catalogs and the extraction results, are made available to anyone who wants to get their own comparisons 
+  and conclusions. Future methods can also be calibrated using the benchmark and compared with the quality of the older methods.
+</p>
+								<ul class="actions">
+                  <li><a
+                    download class="button icon solid fa-download b3d" 
+                    href="aa39913-20-Men'shchikov2021.pdf"><span class="gs">
+                    GETSF</span> Paper</a>
+                  </li>
+
+                  <li><a
+                    download class="button icon solid fa-download b3d" 
+                    href="aa41533-21-Men'shchikov2021.pdf"><span class="gs">
+                    BENCH</span> Paper</a>
+                  </li>
+								</ul>
+
+								<h3 class="major gold s10-6">
+                  Benchmark A</h3>
+<p>
+  Benchmark <span class="bd">A</span> was created by <a href="https://doi.org/10.1051/0004-6361/201218797">Men'shchikov 
+  et al. (2012)</a> to develop <span class="gs"><em>getsources</em></span> and used in 
+  <a href="https://doi.org/10.1051/0004-6361/201730925">Men'shchikov (2017)</a> to illustrate
+  <span class="gs"><em>getimages</em></span>, a method for background subtraction and image flattening. This old benchmark 
+  contains three simulated components: background, 459 sources, and instrumental noise, and is referred to as 
+  <span class="bd">A</span><sub>3</sub>. Although the background in <span class="bd">A</span><sub>3</sub> 
+  is not as complex and realistic as in Benchmark <span class="bd">B</span>, its sources are allowed to overlap. This 
+  makes it suitable for testing, how well a source extraction method is able to handle blended sources. Its simpler variant is 
+  <span class="bd">A</span><sub>2</sub> (no background).
+</p><p>
+  The compressed archives below contains the simulated images at <span class="nm">75</span>, 
+  <span class="nm">110</span>, <span class="nm">170</span>, <span class="nm">250</span>, 
+  <span class="nm">350</span>, and <span class="nm">500</span> &mu;m (resolutions of 
+  <span class="nm">5</span>, <span class="nm">7</span>, <span class="nm">11</span>, 
+  <span class="nm">17</span>, <span class="nm">24</span>, and <span class="nm">35</span>"), 
+  the surface density images (resolution of <span class="nm">11</span>"), and the truth catalogs with parameters 
+  of all model sources. The archives were produced with <a href="https://www.rarlab.com/download.htm"><em>rar</em></a>, because this
+  compression utility creates the smallest archives of 90 and 70 MB, respectively.
+</p>
+								<ul class="actions">
+									<li><a
+                     download class="button icon solid fa-download b3d" 
+                     href="benchmarks/bencha/benchA2.rar" >
+                     Bench <span class="gs">A<sub>2</sub></span></a>
+                   </li>
+									<li><a
+                     download class="button icon solid fa-download b3d" 
+                     href="benchmarks/bencha/benchA3.rar">
+                     Bench <span class="gs">A<sub>3</sub></span></a>
+                   </li>
+								</ul>
+
+								<h4>Background</h4>
+								<span class="image main fig">
+                  <img src="benchmarks/bencha/hi.surface.density.r17p0.png" 
+                  loading="lazy" alt="Benchmark A: Background"/>
+                </span>
+								<h4>Sources</h4>
+								<span class="image main fig">
+                  <img src="benchmarks/bencha/skysc250.d250.skysc250.mul0.add15.png" 
+                  loading="lazy" alt="Benchmark A: Sources"/>
+                </span>
+								<h4>Background+Sources</h4>
+								<span class="image main fig">
+                  <img src="benchmarks/bencha/hi.surface.density.r17p0.+.skysc250.d250.skysc250.mul0.add15.png" 
+                  loading="lazy" alt="Benchmark A: Background+Sources"/>
+                </span>
+
+								<h3 class="major gold s10-6">
+                  Benchmark B</h3>
+<p>
+  The new Benchmark <span class="bd">B</span>, created by <a href="aa39913-20-Men'shchikov2021.pdf">Men'shchikov (2021)</a> 
+  to develop <span class="gs"><em>getsf</em></span>, features a dense and highly variable background cloud, a dense spiral 
+  filament with its markedly anisotropic properties, 919 sources with a wide range of fluxes, sizes, and intensity profiles, and uniform 
+  noise. In contrast to Benchmark <span class="bd">A</span>, the sources do not overlap. Benchmark 
+  <span class="bd">B</span> with 4 components (background, filament, sources, and noise) is referred to as 
+  <span class="bd">B</span><sub>4</sub>. Simpler variants include <span class="bd">B</span><sub>3</sub> 
+  (no filament) and <span class="bd">B</span><sub>2</sub> (no filament, no background).
+</p><p>
+  The simplest Benchmark <span class="bd">B</span><sub>2</sub> must not present any problems to those extraction methods 
+  that do not set any upper limit on sizes of extractable sources and do not assume Gaussian shapes of their intensity profiles. Only 
+  the faintest sources are expected to be lost within the noise fluctuations in <span class="bd">B</span><sub>2</sub> 
+  and measurements of sources are expected to be accurate, although for the faintest sources inaccuracies must somewhat increase due 
+  to the noise fluctuations.
+</p><p>
+  The more complex Benchmark <span class="bd">B</span><sub>3</sub> could present serious problems to those extraction 
+  methods that are not explicitly designed to handle complex backgrounds. The background fluctuations are strongly nonuniform and they 
+  progressively increase in the denser background area, resembling the observed clouds. In comparison with 
+  <span class="bd">B</span><sub>2</sub>, this means that more of the sources are expected to remain undetected in 
+  <span class="bd">B</span><sub>3</sub> and possibly more spurious sources to become cataloged.
+</p><p>
+  The most complex Benchmark <span class="bd">B</span><sub>4</sub> with the dense filamentary background better resembles 
+  the extreme complexity of the interstellar clouds revealed by observations, further complicating the source extraction problem. It can be 
+  expected that a larger number of sources would vanish in the background in <span class="bd">B</span><sub>4</sub> and that 
+  measurements of the sources would become less accurate than in the simpler <span class="bd">B</span><sub>3</sub> and <span class="bd" 
+ >B</span><sub>2</sub>.
+</p><p>
+  The compressed archives below contain the simulated images at <span class="nm">70</span>, 
+  <span class="nm">100</span>, <span class="nm">160</span>, <span class="nm">250</span>, 
+  <span class="nm">350</span>, and <span class="nm">500</span> &mu;m (resolutions of 
+  <span class="nm">8.4</span>, <span class="nm">9.4</span>, <span class="nm">13.5</span>,
+  <span class="nm">18.2</span>, <span class="nm">24.9</span>, and <span class="nm">36.3</span>"), 
+  the surface density images (resolution of <span class="nm">13.5</span>"), and the truth catalogs with parameters of 
+  all model sources. The archives were produced with <a href="https://www.rarlab.com/download.htm"><em>rar</em></a>, because this
+  compression utility creates the smallest archives of 180, 130, and 120 MB, respectively.
+</p>
+								<ul class="actions">
+									<li><a
+                     download class="button icon solid fa-download b3d" 
+                     href="benchmarks/benchb/benchB2.rar">
+                     Bench <span class="gs">B<sub>2</sub></span></a>
+                   </li>
+									<li><a
+                     download class="button icon solid fa-download b3d" 
+                     href="benchmarks/benchb/benchB3.rar">
+                     Bench <span class="gs">B<sub>3</sub></span></a>
+                   </li>
+									<li><a
+                     download class="button icon solid fa-download b3d" 
+                     href="benchmarks/benchb/benchB4.rar">
+                     Bench <span class="gs">B<sub>4</sub></span></a>
+                   </li>
+								</ul>
+
+								<h4>Background</h4>
+								<span class="image main fig">
+                  <img src="benchmarks/benchb/bdm1500x1p5.png" 
+                  loading="lazy" alt="Benchmark B: Background"/>
+                </span>
+
+								<h4>Filament</h4>
+								<span class="image main fig">
+                  <img src="benchmarks/benchb/sd150x1p5.png" 
+                  loading="lazy" alt="Benchmark B: Filament"/>
+                </span>
+
+								<h4>Background+Filament</h4>
+								<span class="image main fig">
+                  <img src="benchmarks/benchb/bdm1500x1p5+sd150x1p5.png" 
+                  loading="lazy" alt="Benchmark B: Background+Filament"/>
+                </span>
+
+								<h4>Sources</h4>
+								<span class="image main fig">
+                  <img src="benchmarks/benchb/simsky.sden.sources.c18p2.png" 
+                  loading="lazy" alt="Benchmark B: Sources"/>
+                </span>
+
+								<h4>Background+Filament+Sources</h4>
+								<span class="image main fig">
+                  <img src="benchmarks/benchb/simsky.sden.filback+sources.r13p5x0.png" 
+                  loading="lazy" alt="Benchmark B: Background+Filament+Sources"/>
+                </span>
+
+                <p class="mt10">
+                  <a class="pnav" href="#code"   >&lt;&nbsp;Code</a>
+                  <a class="pnav fr" href="#support">Support&nbsp;&gt;</a>
+                </p>
+							</article>
+
+<!--|||||||||||||||||||||  S U P P O R T  |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||-->
+
+							<article id="support">
+
+								<h2 class="major gold">Support</h2>
+<p>
+The author supports <span class="gs"><em>getsf</em></span> users and helps them get started, with the usual response 
+times ranging from minutes to hours. Please note that the code may be updated in the future and that only the 
+<span class="hl">latest</span> version of <span class="gs"><em>getsf</em></span> is supported. 
+It is strongly recommended that users read the <a href="getsf.guide.pdf">User's Guide</a> containing essential information that would 
+help them install and use the tool correctly.
+</p><p>
+If apparently abnormal results are found or the code aborts for unknown reasons, the user is asked to install the latest version 
+of the code and restart the problematic run from the nearest (previous) processing step to verify that the problem persists. If 
+the user needs assistance in finding the reasons for the problems, the author expects to receive a clear description of the problem, a 
+copy or screenshot of the contents of the terminal window, and the log files of the runs. In rare cases, it may also be necessary 
+to re-run the problematic extraction with an updated version.
+</p>
+                <ul class="actions">
+                  <li><a
+                    download class="button icon solid fa-download b3d" 
+                    href="getsf.guide.pdf"><span class="gs">
+                    GETSF</span> Guide</a>
+                  </li>
+
+                  <script>  // type="text/javascript"
+                  user="alexander.menshchikov"; domain="cea.fr"
+                  
+                  document.write('<li><a href="mailto:' + user + '@' + domain +
+                '?subject=GETSF Help Request&body=" class="button icon solid b3d">Request Help</a></li>');
+                 
+                  document.write('<li><a href="mailto:' + user + '@' + domain +
+                '?subject=GETSF Feedback&body=" class="button icon solid b3d">Send Feedback</a></li>');
+                  </script>
+                </ul>
+
+								<h3 class="major gold s12-5">
+                   GETSF In Publications</h3>
+
+									<ol>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.1051/0004-6361/202039353">
+                      Nony T., Robitaille J.-F., Motte F., <em>et al.</em> (<span class="gs">2021</span>) A&A, 645, A94
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.1051/0004-6361/202039913">
+                      Men'shchikov A. (<span class="gs">2021</span>) A&A, 649, A89
+                      </a> &nbsp;&nbsp;&nbsp;(<span class="gs"><em>getsf</em></span> <span class="lv">method</span>)</span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                       <a href="https://doi.org/10.1051/0004-6361/202038259">
+										   Schuller F., Andr&#233; Ph., Shimajiri Y., <em>et al.</em> (<span class="gs">2021</span>) A&A, 651, A36
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.1051/0004-6361/202040053">
+   									  Louvet F., Hennebelle P., Men'shchikov A., <em>et al.</em> (<span class="gs">2021</span>) A&A, 653, A157
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.1051/0004-6361/202141533">
+                      Men'shchikov A. (<span class="gs">2021</span>) A&A, 654, A78
+                      </a> &nbsp;&nbsp;&nbsp;(<span class="gs"><em>getsf</em></span>  <span class="lv">benchmarking</span>)</span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.1051/0004-6361/202141677">
+										  Motte F., Bontemps S., Csengeri T., <em>et al.</em> (<span class="gs">2022</span>) A&A, 662, A8
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.1051/0004-6361/202140363">
+										  Kumar M. S. N., Arzoumanian D., Men'shchikov A., <em>et al.</em> (<span class="gs">2022</span>)
+                        A&A, 658, A114
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.1051/0004-6361/202142951">
+										  Pouteau Y., Motte F., Nony T., <em>et al.</em> (<span class="gs">2022</span>) A&A, 664, A26
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.1051/0004-6361/202141699">
+										  Arzoumanian D., Russeil D.,  Zavagno A., <em>et al.</em> (<span class="gs">2022</span>) A&A, 660, A56
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.1088/1674-4527/ac5bc7">
+										  Zhang C., Zhang G.-Y., Li J.-Z., <em>et al.</em> (<span class="gs">2022</span>) RAA, 22, 5, 055012
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.3847/1538-4357/ac65e9">
+										  Bhadari N. K., Dewangan L. K., Ojha D. K., <em>et al.</em> (<span class="gs">2022</span>) ApJ, 930, 169
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.1051/0004-6361/202243275">
+										  Thomasson B., Joncour I., Moraux E., <em>et al.</em> (<span class="gs">2022</span>) A&A, 665, A119
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.3847/1538-4357/ac7872">
+										  Maity A. K., Dewangan L. K., Sano H., <em>et al.</em> (<span class="gs">2022</span>) ApJ, 934, 2
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.3847/1538-4357/ac99e0">
+										  Hwang J., Kim J., Pattle K., <em>et al.</em> (<span class="gs">2022</span>) ApJ, 941, 51
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.1093/mnras/stad012">
+										  Xu F.-W., Wang K., Liu T., <em>et al.</em> (<span class="gs">2023</span>) MNRAS, 520, 3259
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.3847/1538-4357/acbccc">
+										  Dewangan L. K., Bhadari N. K., Men'shchikov A., <em>et al.</em> (<span class="gs">2023</span>) ApJ, 946, 22
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.1007/s12036-022-09907-7">
+										  Dewangan L. K., Bhadari N. K., Maity A. K., <em>et al.</em> (<span class="gs">2023</span>) JOAA, 44, 23
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.1093/mnras/stad1469">
+										  Padoan P., Pelkonen V-M., Juvela M., <em>et al.</em> (<span class="gs">2023</span>) MNRAS, 522, 3548
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.1051/0004-6361/202244776">
+										  Pouteau Y., Motte F., Nony T., <em>et al.</em> (<span class="gs">2023</span>) A&A, 674, A76
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.1051/0004-6361/202244762">
+										  Nony T., Galvan-Madrid R., Motte F., <em>et al.</em> (<span class="gs">2023</span>) A&A, 674, A75
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.1051/0004-6361/202345846">
+										  Li, X.-M., Zhang G.-Y., Men'shchikov A., <em>et al.</em> (<span class="gs">2023</span>) A&A, 674, A225
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.1051/0004-6361/202346152">
+										  Men'shchikov A., (<span class="gs">2023</span>) A&A, 675, A185
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.1093/mnras/stad1644">
+										  Maity A. K., Dewangan L. K., Bhadari N. K., <em>et al.</em> (<span class="gs">2023</span>) MNRAS, 523, 5388
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.1093/mnras/stad2644">
+										  Mookerjea B., Sandell G., Guesten, R., <em>et al.</em> (<span class="gs">2023</span>) MNRAS, 525, 5468
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.1093/mnras/stad3385">
+										  Seshadri A., Vig S., Ghosh S. K., <em>et al.</em> (<span class="gs">2024</span>) MNRAS, 527, 4244
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.1093/mnras/stad3384">
+										  Dewangan L. K., Bhadari N. K., Maity A. K., <em>et al.</em> (<span class="gs">2024</span>) MNRAS, 527, 5895
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.1093/mnras/stae1518">
+										  Weis M., Walch S., Seifried D., <em>et al.</em> (<span class="gs">2024</span>) MNRAS, 532, 1262
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.3847/1538-4365/acfee5">
+										  Xu F., Wang K., Liu T., <em>et al.</em> (<span class="gs">2024</span>) ApJS, 270, 9
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.1051/0004-6361/202347595">
+										  Armante M., Gusdorf A., Louvet F., <em>et al.</em> (<span class="gs">2024</span>) A&A, 686, A122
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.3847/1538-4357/ad3c41">
+										  Cheng Y., Lu X., Sanhueza P., <em>et al.</em> (<span class="gs">2024</span>) ApJ, 967, 56
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.3847/1538-4357/ad7098">
+										  Maity A. K., Inoue T., Fukui Y., <em>et al.</em> (<span class="gs">2024</span>) ApJ, 974, 229
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.3847/1538-4357/ad8919">
+										  Yang D., Liu H.-L., Liu T., <em>et al.</em> (<span class="gs">2024</span>) ApJ, 976, 241
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.1051/0004-6361/202348984">
+										  Dell'Ova P., Motte F., Gusdorf A., <em>et al.</em> (<span class="gs">2024</span>) A&A, 687, A217
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.1051/0004-6361/202449279">
+										  Nony T., Galvan-Madrid R., Brouillet N., <em>et al.</em> (<span class="gs">2024</span>) A&A, 687, A84
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.1051/0004-6361/202347856">
+										  Bonfand M., Csengeri T., Bontemps S., <em>et al.</em> (<span class="gs">2024</span>) A&A, 687, A163
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.1051/0004-6361/202449853">
+										  Zhang G., Andr&#233; Ph., Men'shchikov A. (<span class="gs">2024</span>) A&A, 689, A3
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.1051/0004-6361/202345986">
+										  Louvet F., Sanhueza P., Stutz A., <em>et al.</em> (<span class="gs">2024</span>) A&A, 690, A33
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.1007/s12036-024-10004-0">
+										  Dewan D., Soam A., Zhang G.-Y., <em>et al.</em> (<span class="gs">2024</span>) JApA, 45, 19
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.3847/1538-4357/ada388">
+										  Jadhav O. R., Dewangan L. K., Verma A., <em>et al.</em> (<span class="gs">2025</span>) ApJ, 980, 133
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.1051/0004-6361/202451931">
+										  Motte F., Pouteau Y., Nony T., <em>et al.</em> (<span class="gs">2025</span>) A&A, 694, A24
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.1051/0004-6361/202453601">
+										  Xu F., Lu X., Wang K., <em>et al.</em> (<span class="gs">2025</span>) A&A, 697, A164
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.3847/1538-4357/adcee4">
+										  Jadhav O. R., Dewangan L. K., Ismail A. Haj, <em>et al.</em> (<span class="gs">2025</span>) ApJ, 986, 48
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.1088/1674-4527/ade383">
+										  Jia B.-S., Zhang G.-Y., Men'shchikov A., <em>et al.</em> (<span class="gs">2025</span>) RAA, 25, 085018
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.3847/1538-4365/adf847">
+										  Yang D., Liu H.-L., Liu T., <em>et al.</em> (<span class="gs">2025</span>) AJSS, 280, 33
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.1051/0004-6361/202554634">
+										  Zhen L. M., Liu H.-L., Lu X., <em>et al.</em> (<span class="gs">2025</span>) A&A, 700, A47
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.3847/1538-4357/ae0619">
+										  Yoo T., Ginsburg A., Braine J., <em>et al.</em> (<span class="gs">2025</span>) ApJ, 994, 233
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.1093/mnras/stag814">
+										  Pervaiz N., Zhang G.-Y., Men'shchikov A., <em>et al.</em> (<span class="gs">2026</span>) MNRAS, 549, 814
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.1051/0004-6361/202557432">
+										  Mookerjea B., Sen S., Veena V.S., <em>et al.</em> (<span class="gs">2026</span>) A&A, 706, A287
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.1051/0004-6361/202557922">
+										  Li Y., Qui K. (<span class="gs">2026</span>) A&A, 707, A194
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.3847/1538-4357/ae5224">
+										  Hoque A., Baug T., Guzman E., <em>et al.</em> (<span class="gs">2026</span>) ApJ, 1001, 161
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.3847/1538-4357/ae5b7f">
+										  Meng C., Liu H.-L., Lu X., <em>et al.</em> (<span class="gs">2026</span>) ApJ, 1002, 205
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.1038/s41550-026-02873-y">
+										  Liu J., Sanhueza P., Saha P., <em>et al.</em> (<span class="gs">2026</span>) Nature Astronomy, 10, 1189
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.1051/0004-6361/202659066">
+										  Men'shchikov A., Zhang G.-Y. (<span class="gs">2026</span>) A&A, 714, A365
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.1051/0004-6361/202660012">
+										  Zhang G.-Y., Men'shchikov A., Li J.-Z. (<span class="gs">2026</span>) A&A, 710, A199
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.3847/2041-8213/ae82ef">
+										  Zhang G.-Y., Men'shchikov A., Li J.-Z. (<span class="gs">2026</span>) ApJL, 1005, L58
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.1051/0004-6361/202660192">
+										  Motte F., Le Nestour N., Veyry R., <em>et al.</em> (<span class="gs">2026</span>) A&A, 713, A105
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.1051/0004-6361/202558322">
+										  Xu F., Zhang Q., Sanhueza P., <em>et al.</em> (<span class="gs">2026</span>) A&A, 713, A145
+                      </a></span>
+                    </li>
+                  	<li class="gs"><span class="wt">
+                      <a href="https://doi.org/10.1093/mnras/stag1514">
+										  Luo Y., Zhou J., Liu T., <em>et al.</em> (<span class="gs">2026</span>) MNRAS, 551, 1514
+                      </a></span>
+                    </li>
+									</ol>
+
+                <p style="margin-top: -1mm;">
+                  <a class="pnav" href="#bench">&lt;&nbsp;Bench</a>
+                  <a class="pnav fr" href="#intro">Intro&nbsp;&gt;</a>
+                </p>
+							</article>
+
+<!--|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||-->
+
+
+<!--|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||-->
+
+					</div>
+
+				<!-- Footer -->
+					<footer id="footer">
+					<p class="copyright">
+            <b style="opacity: 0.7;">&copy;</b><b style="opacity: 0.8;">2020&ndash;2026</b><b style="opacity: 1.0;"> Alexander Men'shchikov </b><br/>
+            <b style="opacity: 0.8;">D&eacute;partement d'Astrophysique (DAp)&middot;IRFU&middot;CEA (Saclay)&middot;Universit&eacute; Paris&ndash;Saclay</b><br/>
+            <b style="opacity: 0.6;">F-91191 Gif-sur-Yvette, France</b>
+            <b style="opacity: 0.6;">| Design: <a href="https://html5up.net">HTML5&nbsp;UP</a></b>
+
+            </p>
+					</footer>
+			</div>
+
+		<!-- BG -->
+			<div id="bg"></div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+	</body>
+</html>

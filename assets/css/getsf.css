@@ -1,0 +1,52 @@
+/*
+  getsf.css: styles of the getsf website, loaded after the template's main.css.
+
+  The classes below replace the inline style attributes that were repeated hundreds of times in index.html.
+  Each rule is marked !important so that it overrides the template's rules exactly as the inline styles did;
+  this keeps the appearance of the site unchanged.
+*/
+
+/* Images */
+img { filter: brightness(100%); border: 1px solid gray;
+      max-width: 100%; max-height: 100%; display: block; margin-left: auto; margin-right: auto;
+      box-shadow: 5px 5px 5px 0px #000; }
+#main .image img { border-radius: 10px !important; }                         /* all figures */
+#main .image.main.fig { margin-top: 0px !important; margin-bottom: 7mm !important; }  /* figure below a caption */
+
+/* Text */
+sub { position: relative; top: 0.3em; }
+p  { -ms-hyphens: auto; -webkit-hyphens: auto; hyphens: auto; margin-bottom: 1em; }
+ol { -ms-hyphens: auto; -webkit-hyphens: auto; hyphens: auto; }
+
+/* Links */
+a:link    { color: #FCC6C6; background-color: transparent; text-decoration: none; }
+a:visited { color: #FCC6C6; background-color: transparent; text-decoration: none; }
+a:hover   { color: #FFB6FF; background-color: transparent; text-decoration: none; }
+a:active  { color: #C6DFFC; background-color: transparent; text-decoration: none; }
+
+/* Colors and weights */
+.gold { color: #ffd70f !important; }                          /* headings and navigation */
+.gs   { color: #ffe50f !important; }                          /* the names getsf, hires, utilities; list markers */
+.nm   { color: #ffdddd !important; }                          /* numbers, units, and other tools */
+.wt   { color: #ffffff !important; }                          /* list text (after a colored list marker) */
+.ap   { color: #ffd8b1 !important; }                          /* emphasized words */
+.hl   { color: #ffd8b1 !important; font-weight: bold !important; }   /* revision numbers and emphasized words */
+.lv   { color: #e6beff !important; }                          /* labels in the list of publications */
+.bd   { font-weight: bold !important; }
+
+/* Buttons with a shadow */
+.b3d { margin-top: 3mm !important; font-weight: bold !important; border: 1px solid gray !important; border-radius: 10px !important;
+       box-shadow: 5px 5px 5px 0px #000 !important; }
+
+/* Previous and next links at the bottom of each section */
+.pnav { color: #55aaff !important; font-weight: bold !important; }
+.fr   { float: right !important; }
+
+/* Vertical spacing of section headings (top-bottom, in mm) and paragraphs */
+.s10-8 { margin-top: 10mm !important; margin-bottom: 8mm !important; }
+.s10-7 { margin-top: 10mm !important; margin-bottom: 7mm !important; }
+.s10-6 { margin-top: 10mm !important; margin-bottom: 6mm !important; }
+.s8-8  { margin-top: 8mm  !important; margin-bottom: 8mm !important; }
+.s8-6  { margin-top: 8mm  !important; margin-bottom: 6mm !important; }
+.s12-5 { margin-top: 12mm !important; margin-bottom: 5mm !important; }
+.mt10  { margin-top: 10mm !important; }
