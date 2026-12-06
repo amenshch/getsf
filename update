@@ -1,0 +1,68 @@
+#!/bin/bash
+# Publish a new GETSF version from the repository folder.
+# Usage: ./release.sh getsf.vYYMMDD.zip [--release]
+# Steps: update the links in index.html and the version in CITATION.cff, commit all changes
+#        in the repository folder (new, modified and deleted files), and push.
+#        With --release, also create a GitHub release (which Zenodo archives automatically).
+
+zip=$1; dorelease=no
+if [[ $2 == '--release' ]]; then dorelease=yes; fi
+if [[ ! $zip =~ ^getsf\.v([0-9]{6})\.zip$ ]]
+then echo "Usage: $0 getsf.vYYMMDD.zip"; exit 1
+fi
+rev=${BASH_REMATCH[1]}; tag='v'$rev
+reldate='20'${rev:0:2}'-'${rev:2:2}'-'${rev:4:2}
+
+for f in "$zip" index.html CITATION.cff
+do if [[ ! -f $f ]]; then echo "ERROR: file not found: $f (run this in the repository folder)"; exit 1; fi
+done
+
+# The version currently linked in the page = the highest getsf.vNNNNNN.zip mentioned there.
+old=$(grep -o 'getsf\.v[0-9]\{6\}\.zip' index.html | sort -u | tail -1)
+if [[ $old == "$zip" ]]; then echo "index.html already links to $zip"; fi
+
+if ! git diff --cached --quiet
+then echo "ERROR: other changes are already staged; commit or unstage them first (git restore --staged .)"; exit 1
+fi
+removed=$(git ls-files --deleted -- 'getsf.v??????.zip')
+echo "New file:       $zip   (tag $tag, released $reldate)"
+echo "Replace link:   ${old:-<none found>}  ->  $zip   in index.html (file name and the version shown after 'GETSF')"
+echo "Update:         version and date-released in CITATION.cff"
+echo "Removed zips:   ${removed:-<none>}   (deleted by you; the removal will be committed)"
+others=$(git status --short | grep -v -e 'getsf\.v[0-9]\{6\}\.zip' -e ' index\.html$' -e ' CITATION\.cff$' || true)
+echo "Other changes in the folder, to be committed as well (A = new, M = modified, D = deleted, ?? = new):"
+if [[ -n $others ]]; then echo "$others" | sed 's/^/                /'; else echo "                <none>"; fi
+if [[ $dorelease == yes ]]
+then echo "Then:           git commit, git push, gh release create $tag"
+else echo "Then:           git commit, git push   (no GitHub release; add --release to create one)"
+fi
+read -r -p "Continue? [y/N] " answer
+if [[ $answer != 'y' && $answer != 'Y' ]]; then echo "Cancelled."; exit 1; fi
+
+set -e
+oldrev=${old#getsf.v}; oldrev=${oldrev%.zip}
+if [[ -n $old && $old != "$zip" ]]
+then
+  sed -i.bak "s/${old//./\\.}/$zip/g" index.html; rm -f index.html.bak            #<-- the download link
+  perl -0pi -e "s{(</span>\\s*)$oldrev(\\s*</a>)}{\${1}$rev\${2}}g" index.html   #<-- the version shown after the name
+fi
+sed -i.bak -E "s/^version:.*/version: \"$tag\"/; s/^date-released:.*/date-released: \"$reldate\"/" CITATION.cff; rm -f CITATION.cff.bak
+
+git add -A   #<-- all new, modified and deleted files of the repository (also the removed zips)
+big=$(git diff --cached --name-only --diff-filter=AM | while IFS= read -r f
+      do if [[ -f $f && $(wc -c < "$f") -gt 100000000 ]]; then echo "$f"; fi; done)
+if [[ -n $big ]]
+then echo "ERROR: GitHub rejects files above 100 MB (put them to a release instead):"; echo "$big"
+     git restore --staged .; exit 1
+fi
+if git diff --cached --quiet
+then echo "Nothing new to commit (the repository already contains this version)."
+else git commit -m "GETSF $tag"
+fi
+git push
+if [[ $dorelease == yes ]]
+then gh release create "$tag" --title "GETSF $tag" --notes "GETSF revision $tag" "$zip"
+fi
+
+echo "Done. Check the text of index.html for other mentions of the old version:"
+if [[ -n $old && $old != "$zip" ]]; then grep -n "$oldrev" index.html | head -5 || true; fi
